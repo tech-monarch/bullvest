@@ -1,0 +1,32 @@
+/* Trading bot store. Uses the same --rk-* tokens as the dashboard. Classes are prefixed bt-. */
+.bt-balance { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--rk-line); background: var(--rk-soft); font-size: 0.8125rem; color: var(--rk-muted); white-space: nowrap; }
+.bt-balance b { color: var(--rk-ink); font-weight: 600; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.bt-hero h2 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; }
+.bt-hero p { color: var(--rk-muted); margin-top: 2px; }
+.bt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.bt-card { display: flex; flex-direction: column; gap: 14px; background: var(--rk-soft); border: 1px solid var(--rk-line); border-radius: 16px; padding: 20px; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
+.bt-card:hover { border-color: color-mix(in srgb, var(--rk-primary) 55%, var(--rk-line)); transform: translateY(-2px); box-shadow: var(--rk-lift, 0 10px 24px rgba(0,0,0,.18)); }
+.bt-top { display: flex; align-items: center; gap: 12px; }
+.bt-ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--rk-primary) 16%, transparent); color: var(--rk-primary); }
+.bt-ico svg { width: 22px; height: 22px; }
+.bt-card h3 { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.bt-desc { color: var(--rk-muted); font-size: 0.9375rem; }
+.bt-specs { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; border-top: 1px solid var(--rk-line); }
+.bt-specs li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rk-line); font-size: 0.875rem; }
+.bt-specs span { color: var(--rk-muted); }
+.bt-specs b { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+.bt-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.bt-price { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+.bt-price small { display: block; font-size: 0.75rem; color: var(--rk-muted); letter-spacing: 0; font-weight: 400; }
+.bt-owned { color: var(--rk-pos); font-weight: 500; font-size: 0.875rem; }
+.bt-sum { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--rk-line); border-radius: 12px; background: var(--rk-soft); font-variant-numeric: tabular-nums; }
+.bt-sum div { display: flex; justify-content: space-between; gap: 10px; }
+.bt-sum div span { color: var(--rk-muted); }
+.bt-sum .bt-total { padding-top: 8px; border-top: 1px solid var(--rk-line); font-weight: 600; }
+.bt-short { color: var(--rk-neg); }
+.bt-deliver { padding: 12px; border-radius: 10px; border: 1px dashed var(--rk-line); font-size: 0.875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bt-deliver a { color: var(--rk-primary); text-decoration: underline; }
+.bt-modal-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.bt-err { color: var(--rk-neg); font-size: 0.875rem; min-height: 1.2em; }
+@media (max-width: 640px) { .bt-balance { display: none; } .bt-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .bt-card, .bt-card:hover { transition: none; transform: none; } }

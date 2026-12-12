@@ -1,0 +1,70 @@
+/* Bullvest Globals motion: scroll-reveal states + hover polish. Loaded after site.css. */
+
+/* ---------- Scroll reveal (AOS) ---------- */
+html.rk-aos [data-aos="rk-up"] { opacity: 0; transform: translate3d(0, 14px, 0); }
+html.rk-aos [data-aos="rk-fade"] { opacity: 0; }
+html.rk-aos [data-aos^="rk-"] { transition-property: opacity, transform; transition-duration: 0.6s; transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1); }
+html.rk-aos [data-aos^="rk-"].aos-animate { opacity: 1; transform: none; }
+
+/* ---------- Hover polish ---------- */
+:root { --rk-lift: 0 8px 22px rgba(10, 14, 23, 0.10); }
+body.is_dark { --rk-lift: 0 8px 22px rgba(0, 0, 0, 0.35); }
+
+/* Buttons */
+.rk-btn, .btn-action, .rk-login { transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.18s ease, box-shadow 0.18s ease; }
+.rk-btn:hover, a.btn-action:hover, button.btn-action:hover { transform: translateY(-1px); box-shadow: var(--rk-lift); }
+.rk-btn:active, a.btn-action:active, button.btn-action:active { transform: translateY(0); box-shadow: none; }
+
+/* Nav links: sliding underline */
+.rk-nav a { position: relative; }
+.rk-nav a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.22s ease; }
+.rk-nav a:hover::after, .rk-nav a[aria-current="page"]::after { transform: scaleX(1); }
+@media (max-width: 1023px) { .rk-nav a::after { display: none; } }
+
+/* Logo, icon buttons, ticker */
+.rk-brand { transition: opacity 0.15s ease; }
+.rk-brand:hover { opacity: 0.8; }
+.rk-icon-btn { transition: color 0.15s ease, background-color 0.15s ease, transform 0.18s ease; }
+.rk-icon-btn:hover { transform: translateY(-1px); }
+.rk-theme:hover svg { transform: rotate(18deg); }
+.rk-theme svg { transition: transform 0.25s ease; }
+
+/* Footer links nudge */
+.rk-footer nav a { transition: color 0.15s ease, transform 0.18s ease; }
+.rk-footer nav a:hover { transform: translateX(3px); }
+
+/* Landing cards and controls */
+.lp-stat, .lp-conv, .lp-closing { transition-property: opacity, transform, box-shadow; }
+.lp-conv { transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
+.lp-conv:hover { box-shadow: var(--rk-lift); transform: translateY(-2px); }
+.lp-tile:hover { transform: scale(1.025); z-index: 1; }
+.lp-pill, .lp-chip, .lp-seg button { transition: color 0.15s, border-color 0.15s, background-color 0.15s, transform 0.18s ease; }
+.lp-pill:hover, .lp-chip:hover { transform: translateY(-1px); }
+.lp-steps li { transition: transform 0.2s ease; }
+.lp-steps li:hover { transform: translateX(4px); }
+.lp-table tbody tr .lp-asset { transition: transform 0.18s ease; }
+.lp-table tbody tr:hover .lp-asset { transform: translateX(2px); }
+.lp-star { transition: color 0.15s, background-color 0.15s, transform 0.18s ease; }
+.lp-star:hover { transform: scale(1.12); }
+
+/* App pages: sidebar tabs, FAQ, blog, wallet tables */
+.menu-tab li { transition: transform 0.18s ease; }
+.menu-tab li:not(.active):hover { transform: translateX(3px); }
+.flat-toggle { transition: transform 0.2s ease; }
+.flat-toggle:hover { transform: translateX(3px); }
+.blog-box .box-image { overflow: hidden; }
+.blog-box .box-image img, .widget.recent .image img { transition: transform 0.5s ease; }
+.blog-box:hover .box-image img, .widget.recent .content:hover ~ .image img, .widget.recent .image:hover img { transform: scale(1.04); }
+.sidebar .widget li a, .tags a { transition: color 0.15s ease, transform 0.18s ease; }
+.tags a:hover { transform: translateY(-1px); }
+.coin-list-wallet tbody tr, .table tbody tr { transition: background-color 0.15s ease; }
+.form-control { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.top-list li, .info .list li, .user-info .avt { transition: transform 0.2s ease; }
+.info .list li:hover { transform: translateY(-2px); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.rk-aos [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .rk-btn:hover, .btn-action:hover, .rk-icon-btn:hover, .lp-tile:hover, .lp-conv:hover,
+  .lp-steps li:hover, .menu-tab li:hover, .flat-toggle:hover, .rk-footer nav a:hover { transform: none !important; }
+}

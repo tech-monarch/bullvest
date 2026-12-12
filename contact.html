@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bullvest Globals</title>
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="app/dist/app.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swiper@14.5.0/swiper-bundle.min.css"
+    />
+    <!-- End Style CSS -->
+
+    <link rel="shortcut icon" href="assets/images/logo/favicon.png" />
+    <link
+      rel="apple-touch-icon-precomposed"
+      href="assets/images/logo/favicon.png"
+    />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/motion.css" />
+    <link rel="stylesheet" href="assets/brand.css" />
+  </head>
+  <body class="body header-fixed">
+    <script src="app/js/switchmode.js"></script>
+    <!-- Header -->
+    <a class="rk-skip" href="#main">Skip to content</a>
+    <header class="rk-header" id="rk-header">
+      <div class="rk-wrap rk-header-row">
+        <a class="rk-brand" href="index.html" aria-label="Bullvest Globals home">
+          <img class="rk-logo-light" src="assets/images/logo/logo.png" width="167" height="32" alt="Bullvest Globals" />
+          <img class="rk-logo-dark" src="assets/images/logo/logo-dark.png" width="167" height="32" alt="Bullvest Globals" />
+        </a>
+
+        <nav class="rk-nav" id="rk-nav" aria-label="Primary">
+          <a href="markets.html">Markets</a>
+          <a href="blog-default.html">Learn</a>
+          <a class="rk-nav-login" href="login.html">Log in</a>
+        </nav>
+
+        <div class="rk-actions">
+          <button class="rk-icon-btn rk-theme" id="rk-theme" type="button" aria-label="Switch to light theme" aria-pressed="true">
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          </button>
+          <a class="rk-login" href="login.html">Log in</a>
+          <a class="rk-btn rk-btn-primary rk-btn-sm" href="register.html">Sign up</a>
+          <button class="rk-icon-btn rk-menu-btn" id="rk-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="rk-nav">
+            <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+            <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="rk-ticker" id="rk-ticker" aria-label="Market prices"></div>
+    <!-- end Header -->
+
+    <!-- PageTitle -->
+    <section id="main" class="page-title">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h3 class="heading">Contact</h3>
+          </div>
+          <div class="col-md-6">
+            <ul class="breadcrumb">
+              <li><a href="index.html">Home</a></li>
+              <li><p class="fs-18">/</p></li>
+              <li><p class="fs-18">Contact</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End PageTitle -->
+
+    <section class="contact">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-6 col-md-12">
+            <div class="image">
+              <img src="assets/images/layout/contact.jpg" alt="" />
+            </div>
+          </div>
+          <div class="col-xl-6 col-md-12">
+            <div class="contact-main">
+              <div class="block-text center">
+                <h3 class="heading">Leave a message for us</h3>
+                <p class="desc fs-20">Get in touch with Bullvest Globals</p>
+              </div>
+
+              <form>
+                <div class="form-group">
+                  <label>Your name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter your name"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Email </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter mail"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Subject </label>
+                  <select class="form-control" id="exampleFormControlSelect1">
+                    <option>NFT Items</option>
+                    <option>NFT Items 1</option>
+                    <option>NFT Items 1</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Message </label>
+                  <textarea
+                    cols="30"
+                    rows="10"
+                    class="form-control"
+                    placeholder="Enter your message"
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn-action">Send message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <footer class="rk-footer">
+      <div class="rk-wrap">
+        <div class="rk-footer-grid">
+          <div class="rk-footer-brand">
+            <a class="rk-brand" href="index.html" aria-label="Bullvest Globals home">
+              <img class="rk-logo-light" src="assets/images/logo/logo.png" width="167" height="32" alt="Bullvest Globals" />
+              <img class="rk-logo-dark" src="assets/images/logo/logo-dark.png" width="167" height="32" alt="Bullvest Globals" />
+            </a>
+            <p>Buy, sell and track digital assets.</p>
+          </div>
+          <nav aria-label="Products">
+            <h3>Products</h3>
+            <a href="buy.html">Buy crypto</a>
+            <a href="sell.html">Sell crypto</a>
+            <a href="markets.html">Markets</a>
+            <a href="spot.html">Spot</a>
+            <a href="exchange.html">Exchange</a>
+          </nav>
+          <nav aria-label="Support">
+            <h3>Support</h3>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="blog-default.html">Blog</a>
+          </nav>
+          <nav aria-label="Account">
+            <h3>Account</h3>
+            <a href="login.html">Log in</a>
+            <a href="register.html">Sign up</a>
+            <a href="wallet.html">Wallet</a>
+          </nav>
+        </div>
+        <div class="rk-footer-base">
+          <p>&copy; 2026 Bullvest Globals. All rights reserved.</p>
+          <p>Crypto assets are volatile. Their value can go down as well as up, and you may lose some or all of your investment.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app/js/aos.js"></script>
+    <script src="app/js/jquery.min.js"></script>
+    <script src="app/js/jquery.easing.js"></script>
+    <script src="app/js/popper.min.js"></script>
+    <script src="app/js/bootstrap.min.js"></script>
+    <script src="app/js/app.js"></script>
+    <script src="app/js/jquery.peity.min.js"></script>
+
+      <script src="assets/site.js" defer></script>
+      <script src="assets/motion.js" defer></script>
+      <script src="//code.jivosite.com/widget/qjVCSE8PoK" async></script>
+  </body>
+
+</html>

@@ -1,0 +1,44 @@
+/* Investment simulator. Same --rk-* tokens as the dashboard. Classes are prefixed sm-. */
+.sm-chip { padding: 6px 12px; border-radius: 99px; border: 1px solid color-mix(in srgb, #a06bf5 45%, transparent); background: color-mix(in srgb, #a06bf5 14%, transparent); color: #a06bf5; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+.sm-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.sm-hero h2 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; }
+.sm-hero p { color: var(--rk-muted); margin-top: 2px; max-width: 60ch; }
+.sm-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sm-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.sm-trade { position: sticky; top: 88px; }
+.sm-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sm-list { display: grid; }
+.sm-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 84px; gap: 12px; align-items: center; padding: 11px 8px; border: 0; border-bottom: 1px solid var(--rk-line); background: none; text-align: left; width: 100%; cursor: pointer; border-radius: 10px; transition: background-color 0.15s ease; }
+.sm-row:last-child { border-bottom: 0; }
+.sm-row:hover { background: color-mix(in srgb, var(--rk-muted) 10%, transparent); }
+.sm-row[aria-pressed="true"] { background: color-mix(in srgb, var(--rk-primary) 12%, transparent); box-shadow: inset 2px 0 0 var(--rk-primary); }
+.sm-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sm-ico { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 0.6875rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+.sm-who b { display: block; font-weight: 500; }
+.sm-who span { display: block; font-size: 0.8125rem; color: var(--rk-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-px { text-align: right; font-variant-numeric: tabular-nums; }
+.sm-px b { display: block; font-weight: 500; transition: color 0.4s ease; }
+.sm-px small { font-size: 0.8125rem; font-weight: 500; }
+.sm-px b.flash-up { color: var(--rk-pos); }
+.sm-px b.flash-down { color: var(--rk-neg); }
+.sm-up { color: var(--rk-pos); }
+.sm-down { color: var(--rk-neg); }
+.sm-spark { width: 84px; height: 30px; display: block; }
+.sm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.sm-head h3 { font-size: 1.125rem; font-weight: 500; }
+.sm-head span { color: var(--rk-muted); font-size: 0.875rem; }
+.sm-big { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; text-align: right; line-height: 1.15; }
+.sm-big small { display: block; font-size: 0.875rem; letter-spacing: 0; }
+.sm-chart { width: 100%; height: 200px; display: block; margin: 12px 0 6px; }
+.sm-own { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--rk-line); font-size: 0.875rem; color: var(--rk-muted); font-variant-numeric: tabular-nums; }
+.sm-own b { color: var(--rk-ink); font-weight: 500; }
+.sm-form { display: grid; gap: 12px; margin-top: 14px; }
+.sm-quick { display: flex; gap: 8px; }
+.sm-quick .db-btn { flex: 1; }
+.sm-est { display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--rk-muted); font-variant-numeric: tabular-nums; }
+.sm-note { font-size: 0.8125rem; color: var(--rk-muted); }
+.sm-table-wrap { overflow-x: auto; }
+.sm-ro { cursor: pointer; }
+.sm-ro:hover td { background: color-mix(in srgb, var(--rk-muted) 8%, transparent); }
+@media (max-width: 1023px) { .sm-main { grid-template-columns: minmax(0, 1fr); } .sm-trade { position: static; order: -1; } .sm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .sm-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .sm-spark { display: none; } .sm-chip { display: none; } }

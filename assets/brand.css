@@ -1,0 +1,52 @@
+/* Bullvest Globals theme: maps the landing page's design tokens onto the app's --rk-* variables.
+   Loaded last on every app page. */
+:root, body {
+  --rk-font: "DM Sans", system-ui, sans-serif;
+  --rk-display: "Sora", "DM Sans", sans-serif;
+  --rk-primary: #0052ff;
+  --rk-primary-hover: #3b7bff;
+  --rk-on-primary: #fff;
+  --rk-r-sm: 12px; --rk-r-md: 18px; --rk-r-lg: 18px;
+}
+body.is_dark {
+  --rk-bg: #000000;
+  --rk-soft: #111111;
+  --rk-ink: #ffffff;
+  --rk-muted: #aaaaaa;
+  --rk-line: #1e1e1e;
+  --rk-primary: #0052ff;
+  --rk-primary-hover: #3b7bff;
+  --rk-pos: #00d47c;
+  --rk-neg: #ff4560;
+  --rk-cta-bg: #161616;
+  --rk-cta-ink: #ffffff;
+  --rk-cta-muted: #aaaaaa;
+  --rk-header-bg: rgba(0, 0, 0, 0.85);
+  --rk-shadow: none;
+  --rk-lift: none;
+  background-color: #000;
+}
+body { font-family: var(--rk-font); }
+h1, h2, h3, h4, .rk-brand, .db-top h1 { font-family: var(--rk-display); letter-spacing: -0.015em; }
+.db-top h1 { font-weight: 700; }
+/* Pill buttons, as on the landing page */
+.rk-btn, .db-btn, .btn-action, .header .btn-action { border-radius: 999px; font-family: var(--rk-display); font-weight: 700; }
+/* Thin-bordered 18px cards on black */
+body.db [class*="db-card"], body.db [class*="db-panel"], body.db [class*="db-stat"], body.db .db-user { border-radius: 18px; box-shadow: none; }
+body.db .db-nav a { border-radius: 999px; }
+body.db .db-nav a[aria-current="page"] { box-shadow: inset 0 0 0 1px var(--rk-line); }
+body.db input:not([type="checkbox"]):not([type="radio"]), body.db select, body.db textarea { border-radius: 12px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #0052ff; border-radius: 4px; }
+.bv-note { margin: 0; padding: 10px 16px; font-size: 13px; color: var(--rk-muted); text-align: center; border-bottom: 1px solid var(--rk-line); }
+
+/* Older template pages (app.css): dark surfaces mapped to the landing palette */
+.is_dark .markets .banner,
+.is_dark .crypto .crypto__main,
+.is_dark .section-sale::before,
+.is_dark .buy-crypto .buy-crypto__main .main.details .status { background: #111111; }
+body.is_dark .page-title { background: #000; border-bottom: 1px solid var(--rk-line); }
+body.is_dark .wallet-main, body.is_dark .wallet-main *:is(.coin-list-wallet, .top, .wallet-coin) { border-color: var(--rk-line); }
+body.body.is_dark { --bg: #000; --bg1: #111; --surface: #111; --line: #1e1e1e; --onsurface: #fff; --text: #aaa; --primary: #0052ff; background: #000; }
+body.body.is_light { --primary: #0052ff; }
+body.body :where(h1, h2, h3, h4, h5, h6) { font-family: var(--rk-display); }

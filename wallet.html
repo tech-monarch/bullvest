@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bullvest Globals</title>
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="app/dist/app.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swiper@14.5.0/swiper-bundle.min.css"
+    />
+    <!-- End Style CSS -->
+
+    <link rel="shortcut icon" href="assets/images/logo/favicon.png" />
+    <link
+      rel="apple-touch-icon-precomposed"
+      href="assets/images/logo/favicon.png"
+    />
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/motion.css" />
+    <link rel="stylesheet" href="assets/brand.css" />
+  </head>
+  <body class="body header-fixed">
+    <script src="app/js/switchmode.js"></script>
+    <!-- Header -->
+    <a class="rk-skip" href="#main">Skip to content</a>
+    <header class="rk-header" id="rk-header">
+      <div class="rk-wrap rk-header-row">
+        <a class="rk-brand" href="index.html" aria-label="Bullvest Globals home">
+          <img class="rk-logo-light" src="assets/images/logo/logo.png" width="167" height="32" alt="Bullvest Globals" />
+          <img class="rk-logo-dark" src="assets/images/logo/logo-dark.png" width="167" height="32" alt="Bullvest Globals" />
+        </a>
+
+        <nav class="rk-nav" id="rk-nav" aria-label="Primary">
+          <a href="markets.html">Markets</a>
+          <a href="blog-default.html">Learn</a>
+          <a class="rk-nav-login" href="login.html">Log in</a>
+        </nav>
+
+        <div class="rk-actions">
+          <button class="rk-icon-btn rk-theme" id="rk-theme" type="button" aria-label="Switch to light theme" aria-pressed="true">
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          </button>
+          <a class="rk-login" href="login.html">Log in</a>
+          <a class="rk-btn rk-btn-primary rk-btn-sm" href="register.html">Sign up</a>
+          <button class="rk-icon-btn rk-menu-btn" id="rk-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="rk-nav">
+            <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+            <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="rk-ticker" id="rk-ticker" aria-label="Market prices"></div>
+    <!-- end Header -->
+
+    <!-- PageTitle -->
+    <section id="main" class="page-title">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h3 class="heading">Wallet</h3>
+          </div>
+          <div class="col-md-6">
+            <ul class="breadcrumb">
+              <li><a href="index.html">Home</a></li>
+              <li><p class="fs-18">/</p></li>
+              <li><p class="fs-18">Wallet</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End PageTitle -->
+
+    <section class="wallet buy-crypto flat-tabs">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-3 col-md-12">
+            <ul class="menu-tab">
+              <li class="active"><h6 class="fs-16">Overview</h6></li>
+              <li><h6 class="fs-16">Buy Crypto</h6></li>
+              <li><h6 class="fs-16">Sell Crypto</h6></li>
+            </ul>
+          </div>
+          <div class="col-xl-9 col-md-12">
+            <div class="content-tab">
+              <div class="content-inner">
+                <div class="wallet-main">
+                  <h4 class="heading">Overview</h4>
+
+                  <div class="wallet-body">
+                    <div class="left">
+                      <p>Total Balance</p>
+
+                      <div class="price">
+                        <h6>0.79253864</h6>
+                        <div class="sale success">BTC</div>
+                      </div>
+                      <p>$12,068.83</p>
+                    </div>
+                    <div class="right">
+                      <form action="wallet.html">
+                        <div class="form-group">
+                          <input type="text" placeholder="Search" />
+                          <svg
+                            width="21"
+                            height="21"
+                            viewBox="0 0 21 21"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M20 20L15.514 15.506L20 20ZM18 9.5C18 11.7543 17.1045 13.9163 15.5104 15.5104C13.9163 17.1045 11.7543 18 9.5 18C7.24566 18 5.08365 17.1045 3.48959 15.5104C1.89553 13.9163 1 11.7543 1 9.5C1 7.24566 1.89553 5.08365 3.48959 3.48959C5.08365 1.89553 7.24566 1 9.5 1C11.7543 1 13.9163 1.89553 15.5104 3.48959C17.1045 5.08365 18 7.24566 18 9.5V9.5Z"
+                              stroke="#B1B5C3"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                            />
+                          </svg>
+                          <select class="" aria-label="USD">
+                            <option selected>USD</option>
+                            <option value="1">VND</option>
+                            <option value="2">USDT</option>
+                            <option value="3">USDC</option>
+                          </select>
+                        </div>
+                        <button type="submit" class="btn-action">
+                          Show balance
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="coin-list-wallet">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">#</th>
+                        <th class="center" scope="col">Asset</th>
+                        <th scope="col">Earn</th>
+                        <th scope="col">On Orders</th>
+                        <th scope="col">Available balance</th>
+                        <th scope="col">Total balance</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="number">
+                          <span>1</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">USDT</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>2</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-eth"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Ethereum</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>3</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-bnb"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                            ><span class="path6"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Binance</span>
+                            <span class="unit">BNB</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>4</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-sol"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>5</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>6</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">XRP</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>7</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-ada"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                            ><span class="path6"></span
+                            ><span class="path7"></span
+                            ><span class="path8"></span
+                            ><span class="path9"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Cardano</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>8</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-avax"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Avalanche</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>9</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-tether"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Tether</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>10</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">USDT</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>11</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">USDT</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>12</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-eth"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Ethereum</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>13</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-bnb"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                            ><span class="path6"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Binance</span>
+                            <span class="unit">BNB</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>14</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-sol"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>15</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>16</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">XRP</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="content-inner">
+                <div class="wallet-main">
+                  <h4 class="heading">Overview</h4>
+
+                  <div class="wallet-body">
+                    <div class="left">
+                      <p>Total Balance</p>
+
+                      <div class="price">
+                        <h6>0.79253864</h6>
+                        <div class="sale success">BTC</div>
+                      </div>
+                      <p>$12,068.83</p>
+                    </div>
+                    <div class="right">
+                      <form action="wallet.html">
+                        <div class="form-group">
+                          <input type="text" placeholder="Search" />
+                          <select class="" aria-label="USD">
+                            <option selected>USD</option>
+                            <option value="1">VND</option>
+                            <option value="2">USDT</option>
+                            <option value="3">USDC</option>
+                          </select>
+                        </div>
+                        <button type="submit" class="btn-action">
+                          Show balance
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="coin-list-wallet">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">#</th>
+                        <th class="center" scope="col">Asset</th>
+                        <th scope="col">Earn</th>
+                        <th scope="col">On Orders</th>
+                        <th scope="col">Available balance</th>
+                        <th scope="col">Total balance</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="number">
+                          <span>1</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">USDT</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>2</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-eth"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Ethereum</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>3</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-bnb"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                            ><span class="path6"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Binance</span>
+                            <span class="unit">BNB</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>4</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-sol"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>5</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>6</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">XRP</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>7</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-ada"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                            ><span class="path6"></span
+                            ><span class="path7"></span
+                            ><span class="path8"></span
+                            ><span class="path9"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Cardano</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>8</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-avax"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Avalanche</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>9</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-tether"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Tether</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>10</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">USDT</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>11</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">USDT</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>12</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-eth"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Ethereum</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>13</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-bnb"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                            ><span class="path6"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Binance</span>
+                            <span class="unit">BNB</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>14</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-sol"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>15</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>16</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">XRP</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="content-inner">
+                <div class="wallet-main">
+                  <h4 class="heading">Overview</h4>
+
+                  <div class="wallet-body">
+                    <div class="left">
+                      <p>Total Balance</p>
+
+                      <div class="price">
+                        <h6>0.79253864</h6>
+                        <div class="sale success">BTC</div>
+                      </div>
+                      <p>$12,068.83</p>
+                    </div>
+                    <div class="right">
+                      <form action="wallet.html">
+                        <div class="form-group">
+                          <input type="text" placeholder="Search" />
+                          <select class="" aria-label="USD">
+                            <option selected>USD</option>
+                            <option value="1">VND</option>
+                            <option value="2">USDT</option>
+                            <option value="3">USDC</option>
+                          </select>
+                        </div>
+                        <button type="submit" class="btn-action">
+                          Show balance
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="coin-list-wallet">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">#</th>
+                        <th class="center" scope="col">Asset</th>
+                        <th scope="col">Earn</th>
+                        <th scope="col">On Orders</th>
+                        <th scope="col">Available balance</th>
+                        <th scope="col">Total balance</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="number">
+                          <span>1</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">USDT</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>2</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-eth"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Ethereum</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>3</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-bnb"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                            ><span class="path6"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Binance</span>
+                            <span class="unit">BNB</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>4</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-sol"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>5</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>6</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">XRP</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>7</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-ada"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                            ><span class="path6"></span
+                            ><span class="path7"></span
+                            ><span class="path8"></span
+                            ><span class="path9"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Cardano</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>8</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-avax"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Avalanche</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>9</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-tether"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Tether</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>10</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">USDT</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>11</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">USDT</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>12</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-eth"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Ethereum</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>13</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-bnb"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                            ><span class="path6"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Binance</span>
+                            <span class="unit">BNB</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>14</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-sol"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                            ><span class="path3"></span
+                            ><span class="path4"></span
+                            ><span class="path5"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>15</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">Solana</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="number">
+                          <span>16</span>
+                        </td>
+                        <td class="asset">
+                          <span class="icon-btc"
+                            ><span class="path1"></span
+                            ><span class="path2"></span
+                          ></span>
+                          <p>
+                            <span class="boild">XRP</span>
+                            <span class="unit">Tether USD</span>
+                          </p>
+                        </td>
+                        <td class="color-success">
+                          <span class="boild">7.46% APR</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                        <td>
+                          <span class="boild">0.2785689852 BTC</span>
+                          <span class="unit">$10,098.36</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <footer class="rk-footer">
+      <div class="rk-wrap">
+        <div class="rk-footer-grid">
+          <div class="rk-footer-brand">
+            <a class="rk-brand" href="index.html" aria-label="Bullvest Globals home">
+              <img class="rk-logo-light" src="assets/images/logo/logo.png" width="167" height="32" alt="Bullvest Globals" />
+              <img class="rk-logo-dark" src="assets/images/logo/logo-dark.png" width="167" height="32" alt="Bullvest Globals" />
+            </a>
+            <p>Buy, sell and track digital assets.</p>
+          </div>
+          <nav aria-label="Products">
+            <h3>Products</h3>
+            <a href="buy.html">Buy crypto</a>
+            <a href="sell.html">Sell crypto</a>
+            <a href="markets.html">Markets</a>
+            <a href="spot.html">Spot</a>
+            <a href="exchange.html">Exchange</a>
+          </nav>
+          <nav aria-label="Support">
+            <h3>Support</h3>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="blog-default.html">Blog</a>
+          </nav>
+          <nav aria-label="Account">
+            <h3>Account</h3>
+            <a href="login.html">Log in</a>
+            <a href="register.html">Sign up</a>
+            <a href="wallet.html">Wallet</a>
+          </nav>
+        </div>
+        <div class="rk-footer-base">
+          <p>&copy; 2026 Bullvest Globals. All rights reserved.</p>
+          <p>Crypto assets are volatile. Their value can go down as well as up, and you may lose some or all of your investment.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app/js/aos.js"></script>
+    <script src="app/js/jquery.min.js"></script>
+    <script src="app/js/jquery.easing.js"></script>
+    <script src="app/js/popper.min.js"></script>
+    <script src="app/js/bootstrap.min.js"></script>
+    <script src="app/js/app.js"></script>
+    <script src="app/js/jquery.peity.min.js"></script>
+
+    <script>
+      function Convert() {
+        let dollarInput = document.getElementByClass("dollar").value;
+        let bitcoinInput = document.getElementByClass("bitcoin").value;
+
+        if ((dollarInput != "") & (bitcoinInput == "")) {
+          let parsedDollar = parseFloat(dollarInput);
+          let fromDollarToBitcoin = parsedDollar * 0.000022;
+
+          let output = document.getElementByClass("bitcoin");
+          output.value = fromDollarToBitcoin;
+          console.log("Bitcoin", fromDollarToBitcoin);
+
+          clearMessage();
+          clearAlert();
+        }
+
+        if ((bitcoinInput != "") & (dollarInput == "")) {
+          let parsedBitcoin = parseFloat(bitcoinInput);
+          let fromBitcoinToDollar = parsedBitcoin * 46403.5;
+
+          let output = document.getElementByClass("dollar");
+          output.value = fromBitcoinToDollar;
+          console.log("US$", fromBitcoinToDollar);
+
+          clearMessage();
+          clearAlert();
+        }
+
+        if ((bitcoinInput == "") & (dollarInput == "")) {
+          showMessage();
+        }
+      }
+    </script>
+      <script src="assets/site.js" defer></script>
+      <script src="assets/motion.js" defer></script>
+      <script src="//code.jivosite.com/widget/qjVCSE8PoK" async></script>
+  </body>
+
+</html>
