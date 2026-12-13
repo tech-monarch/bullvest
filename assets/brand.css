@@ -50,3 +50,7 @@ body.is_dark .wallet-main, body.is_dark .wallet-main *:is(.coin-list-wallet, .to
 body.body.is_dark { --bg: #000; --bg1: #111; --surface: #111; --line: #1e1e1e; --onsurface: #fff; --text: #aaa; --primary: #0052ff; background: #000; }
 body.body.is_light { --primary: #0052ff; }
 body.body :where(h1, h2, h3, h4, h5, h6) { font-family: var(--rk-display); }
+
+/* Top-bar avatar, shown only where the sidebar is hidden */
+.bv-top-avatar { display: none !important; }
+@media (max-width: 1023px) { .db-top .bv-top-avatar { display: grid !important; width: 32px; height: 32px; } }
