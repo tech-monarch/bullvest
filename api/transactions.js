@@ -3,6 +3,7 @@ const { route, send, fail, body } = require("./_lib/http");
 const { priceUsd } = require("./_lib/prices");
 const { getSettings, needsApproval } = require("./_lib/settings");
 const { validAddress } = require("./_lib/validate");
+const { notifyTransaction } = require("./_lib/mail");
 
 const COLS = "id, type, asset_id, symbol, amount, price_usd, total_usd, status, method, reference, review_note, created_at";
 const DEPOSIT_METHODS = ["card", "crypto"];
@@ -70,6 +71,7 @@ module.exports = route(["GET", "POST"], { auth: true }, async (req, res, userId)
         if (e.status) return fail(res, e.status, e.message);
         throw e;
       }
+      await notifyTransaction(userId, receipt);
       return send(res, 201, { ok: true, transaction: receipt });
     }
 
@@ -115,6 +117,7 @@ module.exports = route(["GET", "POST"], { auth: true }, async (req, res, userId)
       if (e.status) return fail(res, e.status, e.message);
       throw e;
     }
+    await notifyTransaction(userId, receipt);
     return send(res, 201, { ok: true, transaction: receipt });
   }
 
@@ -158,5 +161,6 @@ module.exports = route(["GET", "POST"], { auth: true }, async (req, res, userId)
     if (e.status) return fail(res, e.status, e.message);
     throw e;
   }
+  await notifyTransaction(userId, receipt);
   send(res, 201, { ok: true, transaction: receipt });
 });

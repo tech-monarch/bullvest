@@ -1,12 +1,16 @@
 const bcrypt = require("bcryptjs");
 const { query } = require("../_lib/db");
 const { route, send, fail, body, setSession } = require("../_lib/http");
+const { notify } = require("../_lib/mail");
+const { checkBot } = require("../_lib/bot");
 
 // Valid-looking hash so unknown emails cost the same time as wrong passwords.
 const DUMMY = "$2a$11$C6UzMDM.H6dfI/f/IKcEeO5wLOuQ6q8J0oY0zv8H1n1mY2m5k5u7K";
 
 module.exports = route(["POST"], {}, async (req, res) => {
   const b = body(req);
+  const problem = await checkBot(b.bot);
+  if (problem) return fail(res, 400, problem);
   const email = String(b.email || "").trim().toLowerCase();
   const password = String(b.password || "");
   if (!email || !password) return fail(res, 400, "Enter your email and password.");
@@ -27,5 +31,6 @@ module.exports = route(["POST"], {}, async (req, res) => {
   await query("DELETE FROM login_attempts WHERE key = $1", [key]);
   if (u.status === "suspended") return fail(res, 403, "Your account is suspended. Please contact support.");
   setSession(res, u.id);
+  await notify(u.id, "login", "New sign-in to your account", "Your account was just signed in to.", [["IP address", ip || "unknown"], ["Device", String(req.headers["user-agent"] || "unknown").slice(0, 120)]]);
   send(res, 200, { user: { id: u.id, email: u.email, name: u.name } });
 });

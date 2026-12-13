@@ -7,6 +7,7 @@ const { route, send, fail, body } = require("./_lib/http");
 const { priceUsd } = require("./_lib/prices");
 const { getSettings, parsePatch } = require("./_lib/settings");
 const { validAddress, text, isAssetId } = require("./_lib/validate");
+const { notifyAdminAction } = require("./_lib/mail");
 
 const PER = 20;
 const bad = (status, message) => Object.assign(new Error(message), { status });
@@ -298,7 +299,9 @@ module.exports = route(["GET", "POST"], { auth: true, admin: true }, async (req,
   const fn = (req.method === "GET" ? GET : POST)[name];
   if (!fn || !Object.prototype.hasOwnProperty.call(req.method === "GET" ? GET : POST, name)) return fail(res, 404, "Unknown admin route.");
   try {
-    send(res, 200, await fn(b, { adminId: userId, req }));
+    const result = await fn(b, { adminId: userId, req });
+    if (req.method === "POST") await notifyAdminAction(name, b, result);
+    send(res, 200, result);
   } catch (e) {
     if (e.status) return fail(res, e.status, e.message);
     throw e;

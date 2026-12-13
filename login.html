@@ -148,7 +148,7 @@
 <div class="relative"><i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"></i><input type="email" aria-label="Email" required autocomplete="username" placeholder="Email" class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"></div>
 <div x-data="{ show: false }"><label for="password" class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide">Password</label><div class="relative"><i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"></i><input id="password" type="password" :type="show ? 'text' : 'password'" required autocomplete="current-password" placeholder="Password" class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors pr-11"><button type="button" aria-label="Show password" @click="show = !show" class="absolute right-3 top-1/2 -translate-y-1/2 text-content-secondary hover:text-content-primary p-1 bg-transparent border-0 cursor-pointer"><i :class="show ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'" class="fa-solid fa-eye-slash text-sm"></i></button></div></div>
 <div class="flex items-center justify-between pt-1"><label class="flex items-center gap-2 text-sm text-content-secondary cursor-pointer"><input type="checkbox" class="w-4 h-4 cursor-pointer accent-primary"><span>Remember me</span></label>
-<a href="contact.html" class="text-sm text-content-secondary hover:text-primary-light transition-colors">Forgot password?</a></div>
+<a href="forgot-password.html" class="text-sm text-content-secondary hover:text-primary-light transition-colors">Forgot password?</a></div>
 <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-display font-bold rounded-xl py-3.5 transition-colors flex items-center justify-center gap-2 cursor-pointer border-0 disabled:opacity-60 disabled:cursor-wait"><i class="fa-solid fa-arrow-right-to-bracket"></i><span>Log in</span></button>
 </form></div>
 
@@ -212,6 +212,7 @@ function loop(){tick++;ctx.clearRect(0,0,W,H);const gs=58,off=(tick*.2)%gs;ctx.s
 loop();
 </script>
 
+<script src="assets/botcheck.js" defer></script>
 <script src="assets/auth.js" defer></script>
 <script src="//code.jivosite.com/widget/qjVCSE8PoK" async></script>
 </body>

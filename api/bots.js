@@ -4,6 +4,7 @@
    The price always comes from the database, never from the browser. */
 const { query, tx } = require("./_lib/db");
 const { route, send, fail, body } = require("./_lib/http");
+const { notify, usd } = require("./_lib/mail");
 
 const PUBLIC = "id, name, description, price_usd, specs";
 
@@ -40,6 +41,7 @@ module.exports = route(["GET", "POST"], { auth: true }, async (req, res, userId)
       await c.query("INSERT INTO transactions (user_id, type, asset_id, symbol, amount, price_usd, total_usd, status, reference) VALUES ($1,'purchase','usd','USD',$2,1,$2,'completed',$3)", [userId, price.toFixed(2), "Bot: " + bot.name]);
       return { ok: true, purchase: { id: p.id, bot_id: botId, name: bot.name, paid_usd: price, created_at: p.created_at, delivery: bot.delivery }, balance_usd: usd - price };
     });
+    await notify(userId, "bot", "Trading bot purchased", "Your purchase is complete. Sign in to see the bot and its delivery details.", [["Bot", out.purchase.name], ["Paid", usd(out.purchase.paid_usd)]]);
     send(res, 201, out);
   } catch (e) {
     if (e.status) return fail(res, e.status, e.message);

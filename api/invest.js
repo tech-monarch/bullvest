@@ -8,6 +8,7 @@ const { query, tx } = require("./_lib/db");
 const { route, send, fail, body } = require("./_lib/http");
 const { getSettings } = require("./_lib/settings");
 const M = require("../assets/market.js");
+const { notify, usd, qty } = require("./_lib/mail");
 
 async function readState(c, userId) {
   const [a, bal, p, h] = await Promise.all([
@@ -67,6 +68,8 @@ module.exports = route(["GET", "POST"], { auth: true }, async (req, res, userId)
         [userId, side === "buy" ? "invest_buy" : "invest_sell", "sim-" + sym.toLowerCase(), sym, q.toFixed(18), px.toFixed(8), total.toFixed(2), "Simulated " + asset.name]);
       return { state: await readState(c, userId), trade: { side, sym, qty: q, px, total } };
     });
+    const t = out.trade;
+    await notify(userId, "invest", `Investment ${t.side === "buy" ? "purchase" : "sale"} completed`, `Your simulated ${t.side} of ${t.sym} is complete.`, [["Asset", t.sym], ["Units", qty(t.qty)], ["Price", usd(t.px)], ["Total", usd(t.total)]]);
     send(res, 201, out);
   } catch (e) {
     if (e.status) return fail(res, e.status, e.message);

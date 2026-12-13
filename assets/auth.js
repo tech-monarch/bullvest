@@ -22,12 +22,14 @@
       if (pw.length > 1 && pw[0].value !== pw[1].value) { msg.textContent = "Passwords do not match."; return; }
       body.name = (nick && nick.value.trim()) || body.email.split("@")[0];
     }
+    body.bot = window.bvBot && window.bvBot.value();
+    if (!body.bot) { msg.textContent = "Please tick \u201cI\u2019m not a robot\u201d first."; return; }
     btn.disabled = true;
     fetch(isReg ? "/api/auth/register" : "/api/auth/login", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) {
         if (r.status === 404 || !/json/.test(r.headers.get("content-type") || "")) { location.href = dest; return null; } // no backend: demo mode
         return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong."); location.href = dest; });
       })
-      .catch(function (err) { msg.textContent = err instanceof TypeError ? "Could not reach the server." : err.message; btn.disabled = false; });
+      .catch(function (err) { msg.textContent = err instanceof TypeError ? "Could not reach the server." : err.message; btn.disabled = false; window.bvBot.reset(); });
   });
 })();
