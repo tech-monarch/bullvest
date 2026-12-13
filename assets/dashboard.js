@@ -825,7 +825,7 @@
           });
       });
       var rows = [sumRow("Asset", a.name + " (" + a.symbol + ")"), sumRow("Price per " + a.symbol, usd(a.price)), sumRow(buy ? "You pay" : "You sell", buy ? usd(total) : RK.fmt.qty(units) + " " + a.symbol), sumRow("You receive (est.)", buy ? RK.fmt.qty(units) + " " + a.symbol : usd(total), true), sumRow("Cash after order", usd(buy ? M.cash - total : M.cash + total))];
-      var note = "Orders run at the live market price. If it moves more than 1.5% before your order is placed, you will be asked to review it again." + (S.demo ? " Demo mode: this only changes sample data stored in your browser." : "");
+      var note = "Orders run at the live market price. If it moves more than 1.5% before your order is placed, you will be asked to review it again." + (S.demo ? " " : "");
       return card("Review your order", null, [t("div", "db-sum", rows), el("p", { class: "db-msg", style: muted + ";margin-top:14px", text: note }), errEl, t("div", "db-actions", [btn("Back", "", function () { step = 2; err = ""; draw(); }), go])]);
     }
     function viewDone() {
