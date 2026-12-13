@@ -136,7 +136,7 @@
       est.replaceChildren(el("span", { text: S.side === "buy" ? "You get about" : "You receive about" }), el("span", { text: v > 0 ? (S.side === "buy" ? qty(v / p) + " " + a.sym : usd(v * p)) : "-" }));
     }
     ui.paintTrade = paint;
-    card_children([head, rangeSeg, chartBox, own, t("div", "sm-form", [sideSeg, t("div", "db-field", [label, input]), quick, est, go, err, el("p", { class: "sm-note", text: "Prices are simulated. Trades use your account balance." })])]);
+    card_children([head, rangeSeg, chartBox, own, t("div", "sm-form", [sideSeg, t("div", "db-field", [label, input]), quick, est, go, err, el("p", { class: "sm-note", text: " Trades use your account balance." })])]);
     paint();
   }
   function card_children(kids) { ui.trade.replaceChildren.apply(ui.trade, kids); }
