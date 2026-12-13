@@ -1,418 +1,788 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Bullvest Globals: create account">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Bullvest Globals: create account" />
     <title>Create account | Bullvest Globals</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="assets/images/logo/favicon.png">
+    <link rel="icon" href="assets/images/logo/favicon.png" />
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com/">
-    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com/" />
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
 
     <!-- Tailwind CSS (Play CDN) -->
     <script src="https://cdn.tailwindcss.com/"></script>
     <script>
-    tailwind.config = {
+      tailwind.config = {
         theme: {
-            extend: {
-                fontFamily: {
-                    sans: ['DM Sans', 'system-ui', 'sans-serif'],
-                    display: ['Sora', 'sans-serif'],
-                },
-                colors: {
-                    surface: {
-                        base: '#000000',
-                        raised: '#111111',
-                        overlay: '#1C2127',
-                        border: '#2A2F36',
-                        'border-light': '#363C44',
-                    },
-                    content: {
-                        primary: '#EDEDED',
-                        secondary: '#A1A1AA',
-                        tertiary: '#6B7280',
-                        inverse: '#000000',
-                    },
-                    primary: {
-                        DEFAULT: '#0052FF',
-                        hover: '#3B7BFF',
-                        light: '#3B7BFF',
-                        dark: '#003ECC',
-                        subtle: 'rgba(0,82,255,0.12)',
-                    },
-                    line: {
-                        DEFAULT: '#2A2F36',
-                        subtle: '#000000',
-                        strong: '#363C44',
-                    },
-                    gain:     '#00C896',
-                    loss:     '#FF4D4F',
-                    positive: '#00C896',
-                    negative: '#FF4D4F',
-                    warning:  '#F59E0B',
-                    info:     '#3B82F6',
-                },
-                keyframes: {
-                    slideUp: {
-                        from: { opacity: '0', transform: 'translateY(28px)' },
-                        to:   { opacity: '1', transform: 'translateY(0)' }
-                    }
-                },
-                animation: {
-                    'slide-up': 'slideUp .6s ease both',
-                },
+          extend: {
+            fontFamily: {
+              sans: ["DM Sans", "system-ui", "sans-serif"],
+              display: ["Sora", "sans-serif"],
             },
+            colors: {
+              surface: {
+                base: "#000000",
+                raised: "#111111",
+                overlay: "#1C2127",
+                border: "#2A2F36",
+                "border-light": "#363C44",
+              },
+              content: {
+                primary: "#EDEDED",
+                secondary: "#A1A1AA",
+                tertiary: "#6B7280",
+                inverse: "#000000",
+              },
+              primary: {
+                DEFAULT: "#0052FF",
+                hover: "#3B7BFF",
+                light: "#3B7BFF",
+                dark: "#003ECC",
+                subtle: "rgba(0,82,255,0.12)",
+              },
+              line: {
+                DEFAULT: "#2A2F36",
+                subtle: "#000000",
+                strong: "#363C44",
+              },
+              gain: "#00C896",
+              loss: "#FF4D4F",
+              positive: "#00C896",
+              negative: "#FF4D4F",
+              warning: "#F59E0B",
+              info: "#3B82F6",
+            },
+            keyframes: {
+              slideUp: {
+                from: { opacity: "0", transform: "translateY(28px)" },
+                to: { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+            animation: {
+              "slide-up": "slideUp .6s ease both",
+            },
+          },
         },
-    }
+      };
     </script>
     <style type="text/tailwindcss">
-    @layer  base {
+      @layer base {
         :root {
-            --color-surface-base: #000000;
-            --color-surface-raised: #111111;
-            --color-surface-overlay: #1C2127;
-            --color-surface-border: #2A2F36;
-            --color-surface-border-light: #363C44;
-            --color-content-primary: #EDEDED;
-            --color-content-secondary: #A1A1AA;
-            --color-content-tertiary: #6B7280;
+          --color-surface-base: #000000;
+          --color-surface-raised: #111111;
+          --color-surface-overlay: #1c2127;
+          --color-surface-border: #2a2f36;
+          --color-surface-border-light: #363c44;
+          --color-content-primary: #ededed;
+          --color-content-secondary: #a1a1aa;
+          --color-content-tertiary: #6b7280;
         }
-        html { background-color: #000000; }
-        body { font-family: 'DM Sans', system-ui, sans-serif; color: #A1A1AA; -webkit-font-smoothing: antialiased; }
+        html {
+          background-color: #000000;
+        }
+        body {
+          font-family: "DM Sans", system-ui, sans-serif;
+          color: #a1a1aa;
+          -webkit-font-smoothing: antialiased;
+        }
         select {
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-            background-position: right 0.5rem center;
-            background-repeat: no-repeat;
-            background-size: 1.5em 1.5em;
-            -webkit-appearance: none; -moz-appearance: none; appearance: none;
-            padding-right: 2.5rem;
+          background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+          background-position: right 0.5rem center;
+          background-repeat: no-repeat;
+          background-size: 1.5em 1.5em;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+          padding-right: 2.5rem;
         }
-    }
+      }
     </style>
     <style>
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: #000000; }
-        ::-webkit-scrollbar-thumb { background: #0052FF; border-radius: 4px; }
-        #bgCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #0052ff;
+        border-radius: 4px;
+      }
+      #bgCanvas {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
     </style>
 
     <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"
+    ></script>
+  </head>
+  <body
+    class="bg-surface-base min-h-screen flex flex-col font-sans overflow-x-hidden"
+  >
+    <canvas id="bgCanvas"></canvas>
 
-    </head>
-<body class="bg-surface-base min-h-screen flex flex-col font-sans overflow-x-hidden">
-
-<canvas id="bgCanvas"></canvas>
-
-
-
-<!-- ── NAV ── -->
-<nav class="fixed top-0 inset-x-0 z-50 h-16 flex items-center justify-between px-6 sm:px-10 bg-surface-base border-b border-surface-border">
-    <a href="index.html" class="flex items-center gap-3 no-underline">
-        <img src="assets/images/logo/logo-dark.png" width="167" height="32" alt="Bullvest Globals" class="h-8">
-    </a>
-    <a href="index.html" class="flex items-center gap-2 border border-surface-border text-content-secondary hover:text-content-primary rounded-full px-4 py-2 text-sm transition-colors no-underline">
+    <!-- ── NAV ── -->
+    <nav
+      class="fixed top-0 inset-x-0 z-50 h-16 flex items-center justify-between px-6 sm:px-10 bg-surface-base border-b border-surface-border"
+    >
+      <a href="index.html" class="flex items-center gap-3 no-underline">
+        <img
+          src="assets/images/logo/logo-dark.png"
+          width="167"
+          height="32"
+          alt="Bullvest Globals"
+          class="h-8"
+        />
+      </a>
+      <a
+        href="index.html"
+        class="flex items-center gap-2 border border-surface-border text-content-secondary hover:text-content-primary rounded-full px-4 py-2 text-sm transition-colors no-underline"
+      >
         <i class="fa-solid fa-arrow-left text-xs"></i>
         <span class="hidden sm:inline">Back to homepage</span>
-    </a>
-</nav>
+      </a>
+    </nav>
 
-<!-- ── MAIN ── -->
-<main class="flex-1 flex items-center justify-center px-5 pt-28 pb-12 relative z-10">
-    
-<div class="w-full max-w-2xl mx-auto">
-    <div class="bg-surface-raised border border-surface-border rounded-2xl p-8 sm:p-10 animate-slide-up">
-
-        
-        <div class="flex justify-center mb-5">
+    <!-- ── MAIN ── -->
+    <main
+      class="flex-1 flex items-center justify-center px-5 pt-28 pb-12 relative z-10"
+    >
+      <div class="w-full max-w-2xl mx-auto">
+        <div
+          class="bg-surface-raised border border-surface-border rounded-2xl p-8 sm:p-10 animate-slide-up"
+        >
+          <div class="flex justify-center mb-5">
             <i class="fa-solid fa-user-plus text-primary text-3xl"></i>
-        </div>
+          </div>
 
-        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-content-primary text-center tracking-tight">Create your account</h1>
-        <p class="text-content-secondary text-sm text-center mt-2 mb-8">Start trading in minutes</p>
+          <h1
+            class="font-display font-extrabold text-2xl sm:text-3xl text-content-primary text-center tracking-tight"
+          >
+            Create your account
+          </h1>
+          <p class="text-content-secondary text-sm text-center mt-2 mb-8">
+            Start trading in minutes
+          </p>
 
-        
-        
-        <div class="content-inner"><form class="space-y-4">
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div><label for="name" class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide">Name / nickname</label><div class="relative"><i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"></i><input id="name" type="text" maxlength="60" autocomplete="name" placeholder="Your name" class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"></div></div>
-<div><label for="email" class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide">Email</label><div class="relative"><i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"></i><input id="email" type="email" required maxlength="254" autocomplete="email" placeholder="Email address" class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"></div></div>
-<div><label for="country" class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide">Country (optional)</label><div class="relative"><i class="fa-solid fa-earth-africa absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"></i><select id="country" class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors">
-<option value="">Select country</option>
-<option value="AF">Afghanistan (+93)</option>
-                        <option value="AL">Albania (+355)</option>
-                        <option value="DZ">Algeria (+213)</option>
-                        <option value="AD">Andorra (+376)</option>
-                        <option value="AO">Angola (+244)</option>
-                        <option value="AG">Antigua and Barbuda (+1)</option>
-                        <option value="AR">Argentina (+54)</option>
-                        <option value="AM">Armenia (+374)</option>
-                        <option value="AU">Australia (+61)</option>
-                        <option value="AT">Austria (+43)</option>
-                        <option value="AZ">Azerbaijan (+994)</option>
-                        <option value="BS">Bahamas (+1)</option>
-                        <option value="BH">Bahrain (+973)</option>
-                        <option value="BD">Bangladesh (+880)</option>
-                        <option value="BB">Barbados (+1)</option>
-                        <option value="BY">Belarus (+375)</option>
-                        <option value="BE">Belgium (+32)</option>
-                        <option value="BZ">Belize (+501)</option>
-                        <option value="BJ">Benin (+229)</option>
-                        <option value="BT">Bhutan (+975)</option>
-                        <option value="BO">Bolivia (+591)</option>
-                        <option value="BA">Bosnia and Herzegovina (+387)</option>
-                        <option value="BW">Botswana (+267)</option>
-                        <option value="BR">Brazil (+55)</option>
-                        <option value="BN">Brunei (+673)</option>
-                        <option value="BG">Bulgaria (+359)</option>
-                        <option value="BF">Burkina Faso (+226)</option>
-                        <option value="BI">Burundi (+257)</option>
-                        <option value="CV">Cabo Verde (+238)</option>
-                        <option value="KH">Cambodia (+855)</option>
-                        <option value="CM">Cameroon (+237)</option>
-                        <option value="CA">Canada (+1)</option>
-                        <option value="CF">Central African Republic (+236)</option>
-                        <option value="TD">Chad (+235)</option>
-                        <option value="CL">Chile (+56)</option>
-                        <option value="CN">China (+86)</option>
-                        <option value="CO">Colombia (+57)</option>
-                        <option value="KM">Comoros (+269)</option>
-                        <option value="CG">Congo (+242)</option>
-                        <option value="CD">Congo, Democratic Republic (+243)</option>
-                        <option value="CR">Costa Rica (+506)</option>
-                        <option value="CI">Côte d’Ivoire (+225)</option>
-                        <option value="HR">Croatia (+385)</option>
-                        <option value="CU">Cuba (+53)</option>
-                        <option value="CY">Cyprus (+357)</option>
-                        <option value="CZ">Czechia (+420)</option>
-                        <option value="DK">Denmark (+45)</option>
-                        <option value="DJ">Djibouti (+253)</option>
-                        <option value="DM">Dominica (+1)</option>
-                        <option value="DO">Dominican Republic (+1)</option>
-                        <option value="EC">Ecuador (+593)</option>
-                        <option value="EG">Egypt (+20)</option>
-                        <option value="SV">El Salvador (+503)</option>
-                        <option value="GQ">Equatorial Guinea (+240)</option>
-                        <option value="ER">Eritrea (+291)</option>
-                        <option value="EE">Estonia (+372)</option>
-                        <option value="SZ">Eswatini (+268)</option>
-                        <option value="ET">Ethiopia (+251)</option>
-                        <option value="FJ">Fiji (+679)</option>
-                        <option value="FI">Finland (+358)</option>
-                        <option value="FR">France (+33)</option>
-                        <option value="GA">Gabon (+241)</option>
-                        <option value="GM">Gambia (+220)</option>
-                        <option value="GE">Georgia (+995)</option>
-                        <option value="DE">Germany (+49)</option>
-                        <option value="GH">Ghana (+233)</option>
-                        <option value="GR">Greece (+30)</option>
-                        <option value="GD">Grenada (+1)</option>
-                        <option value="GT">Guatemala (+502)</option>
-                        <option value="GN">Guinea (+224)</option>
-                        <option value="GW">Guinea-Bissau (+245)</option>
-                        <option value="GY">Guyana (+592)</option>
-                        <option value="HT">Haiti (+509)</option>
-                        <option value="HN">Honduras (+504)</option>
-                        <option value="HU">Hungary (+36)</option>
-                        <option value="IS">Iceland (+354)</option>
-                        <option value="IN">India (+91)</option>
-                        <option value="ID">Indonesia (+62)</option>
-                        <option value="IR">Iran (+98)</option>
-                        <option value="IQ">Iraq (+964)</option>
-                        <option value="IE">Ireland (+353)</option>
-                        <option value="IL">Israel (+972)</option>
-                        <option value="IT">Italy (+39)</option>
-                        <option value="JM">Jamaica (+1)</option>
-                        <option value="JP">Japan (+81)</option>
-                        <option value="JO">Jordan (+962)</option>
-                        <option value="KZ">Kazakhstan (+7)</option>
-                        <option value="KE">Kenya (+254)</option>
-                        <option value="KI">Kiribati (+686)</option>
-                        <option value="KP">North Korea (+850)</option>
-                        <option value="KR">South Korea (+82)</option>
-                        <option value="KW">Kuwait (+965)</option>
-                        <option value="KG">Kyrgyzstan (+996)</option>
-                        <option value="LA">Laos (+856)</option>
-                        <option value="LV">Latvia (+371)</option>
-                        <option value="LB">Lebanon (+961)</option>
-                        <option value="LS">Lesotho (+266)</option>
-                        <option value="LR">Liberia (+231)</option>
-                        <option value="LY">Libya (+218)</option>
-                        <option value="LI">Liechtenstein (+423)</option>
-                        <option value="LT">Lithuania (+370)</option>
-                        <option value="LU">Luxembourg (+352)</option>
-                        <option value="MG">Madagascar (+261)</option>
-                        <option value="MW">Malawi (+265)</option>
-                        <option value="MY">Malaysia (+60)</option>
-                        <option value="MV">Maldives (+960)</option>
-                        <option value="ML">Mali (+223)</option>
-                        <option value="MT">Malta (+356)</option>
-                        <option value="MH">Marshall Islands (+692)</option>
-                        <option value="MR">Mauritania (+222)</option>
-                        <option value="MU">Mauritius (+230)</option>
-                        <option value="MX">Mexico (+52)</option>
-                        <option value="FM">Micronesia (+691)</option>
-                        <option value="MD">Moldova (+373)</option>
-                        <option value="MC">Monaco (+377)</option>
-                        <option value="MN">Mongolia (+976)</option>
-                        <option value="ME">Montenegro (+382)</option>
-                        <option value="MA">Morocco (+212)</option>
-                        <option value="MZ">Mozambique (+258)</option>
-                        <option value="MM">Myanmar (+95)</option>
-                        <option value="NA">Namibia (+264)</option>
-                        <option value="NR">Nauru (+674)</option>
-                        <option value="NP">Nepal (+977)</option>
-                        <option value="NL">Netherlands (+31)</option>
-                        <option value="NZ">New Zealand (+64)</option>
-                        <option value="NI">Nicaragua (+505)</option>
-                        <option value="NE">Niger (+227)</option>
-                        <option value="NG">Nigeria (+234)</option>
-                        <option value="MK">North Macedonia (+389)</option>
-                        <option value="NO">Norway (+47)</option>
-                        <option value="OM">Oman (+968)</option>
-                        <option value="PK">Pakistan (+92)</option>
-                        <option value="PW">Palau (+680)</option>
-                        <option value="PS">Palestine (+970)</option>
-                        <option value="PA">Panama (+507)</option>
-                        <option value="PG">Papua New Guinea (+675)</option>
-                        <option value="PY">Paraguay (+595)</option>
-                        <option value="PE">Peru (+51)</option>
-                        <option value="PH">Philippines (+63)</option>
-                        <option value="PL">Poland (+48)</option>
-                        <option value="PT">Portugal (+351)</option>
-                        <option value="QA">Qatar (+974)</option>
-                        <option value="RO">Romania (+40)</option>
-                        <option value="RU">Russia (+7)</option>
-                        <option value="RW">Rwanda (+250)</option>
-                        <option value="KN">Saint Kitts and Nevis (+1)</option>
-                        <option value="LC">Saint Lucia (+1)</option>
-                        <option value="VC">Saint Vincent and the Grenadines (+1)</option>
-                        <option value="WS">Samoa (+685)</option>
-                        <option value="SM">San Marino (+378)</option>
-                        <option value="ST">São Tomé and Príncipe (+239)</option>
-                        <option value="SA">Saudi Arabia (+966)</option>
-                        <option value="SN">Senegal (+221)</option>
-                        <option value="RS">Serbia (+381)</option>
-                        <option value="SC">Seychelles (+248)</option>
-                        <option value="SL">Sierra Leone (+232)</option>
-                        <option value="SG">Singapore (+65)</option>
-                        <option value="SK">Slovakia (+421)</option>
-                        <option value="SI">Slovenia (+386)</option>
-                        <option value="SB">Solomon Islands (+677)</option>
-                        <option value="SO">Somalia (+252)</option>
-                        <option value="ZA">South Africa (+27)</option>
-                        <option value="SS">South Sudan (+211)</option>
-                        <option value="ES">Spain (+34)</option>
-                        <option value="LK">Sri Lanka (+94)</option>
-                        <option value="SD">Sudan (+249)</option>
-                        <option value="SR">Suriname (+597)</option>
-                        <option value="SE">Sweden (+46)</option>
-                        <option value="CH">Switzerland (+41)</option>
-                        <option value="SY">Syria (+963)</option>
-                        <option value="TW">Taiwan (+886)</option>
-                        <option value="TJ">Tajikistan (+992)</option>
-                        <option value="TZ">Tanzania (+255)</option>
-                        <option value="TH">Thailand (+66)</option>
-                        <option value="TL">Timor-Leste (+670)</option>
-                        <option value="TG">Togo (+228)</option>
-                        <option value="TO">Tonga (+676)</option>
-                        <option value="TT">Trinidad and Tobago (+1)</option>
-                        <option value="TN">Tunisia (+216)</option>
-                        <option value="TR">Türkiye (+90)</option>
-                        <option value="TM">Turkmenistan (+993)</option>
-                        <option value="TV">Tuvalu (+688)</option>
-                        <option value="UG">Uganda (+256)</option>
-                        <option value="UA">Ukraine (+380)</option>
-                        <option value="AE">United Arab Emirates (+971)</option>
-                        <option value="GB">United Kingdom (+44)</option>
-                        <option value="US">United States (+1)</option>
-                        <option value="UY">Uruguay (+598)</option>
-                        <option value="UZ">Uzbekistan (+998)</option>
-                        <option value="VU">Vanuatu (+678)</option>
-                        <option value="VA">Vatican City (+379)</option>
-                        <option value="VE">Venezuela (+58)</option>
-                        <option value="VN">Vietnam (+84)</option>
-                        <option value="YE">Yemen (+967)</option>
-                        <option value="ZM">Zambia (+260)</option>
-                        <option value="ZW">Zimbabwe (+263)</option>
-</select></div></div>
-<div><label for="phone" class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide">Phone (optional)</label><div class="relative"><i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"></i><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Numbers only" class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"></div></div>
-<div x-data="{ show: false }"><label for="password" class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide">Password</label><div class="relative"><i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"></i><input id="password" type="password" :type="show ? 'text' : 'password'" required autocomplete="new-password" placeholder="8+ characters, with a number" class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors pr-11"><button type="button" aria-label="Show password" @click="show = !show" class="absolute right-3 top-1/2 -translate-y-1/2 text-content-secondary hover:text-content-primary p-1 bg-transparent border-0 cursor-pointer"><i :class="show ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'" class="fa-solid fa-eye-slash text-sm"></i></button></div></div>
-<div x-data="{ show2: false }"><label for="confirm" class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide">Confirm password</label><div class="relative"><i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"></i><input id="confirm" type="password" :type="show2 ? 'text' : 'password'" required autocomplete="new-password" placeholder="Re-enter password" class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors pr-11"><button type="button" aria-label="Show password" @click="show2 = !show2" class="absolute right-3 top-1/2 -translate-y-1/2 text-content-secondary hover:text-content-primary p-1 bg-transparent border-0 cursor-pointer"><i :class="show2 ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'" class="fa-solid fa-eye-slash text-sm"></i></button></div></div>
-</div>
-<div><label for="invite" class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide">Invitation code (optional)</label><div class="relative"><i class="fa-solid fa-ticket absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"></i><input id="invite" type="text" placeholder="Invitation code" class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"></div></div>
-<button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-display font-bold rounded-xl py-3.5 transition-colors flex items-center justify-center gap-2 cursor-pointer border-0 disabled:opacity-60 disabled:cursor-wait"><i class="fa-solid fa-user-plus"></i><span>Create account</span></button>
-</form></div>
+          <div class="content-inner">
+            <form class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    for="name"
+                    class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide"
+                    >Name / nickname</label
+                  >
+                  <div class="relative">
+                    <i
+                      class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"
+                    ></i
+                    ><input
+                      id="name"
+                      type="text"
+                      maxlength="60"
+                      autocomplete="name"
+                      placeholder="Your name"
+                      class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label
+                    for="email"
+                    class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide"
+                    >Email</label
+                  >
+                  <div class="relative">
+                    <i
+                      class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"
+                    ></i
+                    ><input
+                      id="email"
+                      type="email"
+                      required
+                      maxlength="254"
+                      autocomplete="email"
+                      placeholder="Email address"
+                      class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label
+                    for="country"
+                    class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide"
+                    >Country (optional)</label
+                  >
+                  <div class="relative">
+                    <i
+                      class="fa-solid fa-earth-africa absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"
+                    ></i
+                    ><select
+                      id="country"
+                      class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"
+                    >
+                      <option value="">Select country</option>
+                      <option value="AF">Afghanistan (+93)</option>
+                      <option value="AL">Albania (+355)</option>
+                      <option value="DZ">Algeria (+213)</option>
+                      <option value="AD">Andorra (+376)</option>
+                      <option value="AO">Angola (+244)</option>
+                      <option value="AG">Antigua and Barbuda (+1)</option>
+                      <option value="AR">Argentina (+54)</option>
+                      <option value="AM">Armenia (+374)</option>
+                      <option value="AU">Australia (+61)</option>
+                      <option value="AT">Austria (+43)</option>
+                      <option value="AZ">Azerbaijan (+994)</option>
+                      <option value="BS">Bahamas (+1)</option>
+                      <option value="BH">Bahrain (+973)</option>
+                      <option value="BD">Bangladesh (+880)</option>
+                      <option value="BB">Barbados (+1)</option>
+                      <option value="BY">Belarus (+375)</option>
+                      <option value="BE">Belgium (+32)</option>
+                      <option value="BZ">Belize (+501)</option>
+                      <option value="BJ">Benin (+229)</option>
+                      <option value="BT">Bhutan (+975)</option>
+                      <option value="BO">Bolivia (+591)</option>
+                      <option value="BA">Bosnia and Herzegovina (+387)</option>
+                      <option value="BW">Botswana (+267)</option>
+                      <option value="BR">Brazil (+55)</option>
+                      <option value="BN">Brunei (+673)</option>
+                      <option value="BG">Bulgaria (+359)</option>
+                      <option value="BF">Burkina Faso (+226)</option>
+                      <option value="BI">Burundi (+257)</option>
+                      <option value="CV">Cabo Verde (+238)</option>
+                      <option value="KH">Cambodia (+855)</option>
+                      <option value="CM">Cameroon (+237)</option>
+                      <option value="CA">Canada (+1)</option>
+                      <option value="CF">
+                        Central African Republic (+236)
+                      </option>
+                      <option value="TD">Chad (+235)</option>
+                      <option value="CL">Chile (+56)</option>
+                      <option value="CN">China (+86)</option>
+                      <option value="CO">Colombia (+57)</option>
+                      <option value="KM">Comoros (+269)</option>
+                      <option value="CG">Congo (+242)</option>
+                      <option value="CD">
+                        Congo, Democratic Republic (+243)
+                      </option>
+                      <option value="CR">Costa Rica (+506)</option>
+                      <option value="CI">Côte d’Ivoire (+225)</option>
+                      <option value="HR">Croatia (+385)</option>
+                      <option value="CU">Cuba (+53)</option>
+                      <option value="CY">Cyprus (+357)</option>
+                      <option value="CZ">Czechia (+420)</option>
+                      <option value="DK">Denmark (+45)</option>
+                      <option value="DJ">Djibouti (+253)</option>
+                      <option value="DM">Dominica (+1)</option>
+                      <option value="DO">Dominican Republic (+1)</option>
+                      <option value="EC">Ecuador (+593)</option>
+                      <option value="EG">Egypt (+20)</option>
+                      <option value="SV">El Salvador (+503)</option>
+                      <option value="GQ">Equatorial Guinea (+240)</option>
+                      <option value="ER">Eritrea (+291)</option>
+                      <option value="EE">Estonia (+372)</option>
+                      <option value="SZ">Eswatini (+268)</option>
+                      <option value="ET">Ethiopia (+251)</option>
+                      <option value="FJ">Fiji (+679)</option>
+                      <option value="FI">Finland (+358)</option>
+                      <option value="FR">France (+33)</option>
+                      <option value="GA">Gabon (+241)</option>
+                      <option value="GM">Gambia (+220)</option>
+                      <option value="GE">Georgia (+995)</option>
+                      <option value="DE">Germany (+49)</option>
+                      <option value="GH">Ghana (+233)</option>
+                      <option value="GR">Greece (+30)</option>
+                      <option value="GD">Grenada (+1)</option>
+                      <option value="GT">Guatemala (+502)</option>
+                      <option value="GN">Guinea (+224)</option>
+                      <option value="GW">Guinea-Bissau (+245)</option>
+                      <option value="GY">Guyana (+592)</option>
+                      <option value="HT">Haiti (+509)</option>
+                      <option value="HN">Honduras (+504)</option>
+                      <option value="HU">Hungary (+36)</option>
+                      <option value="IS">Iceland (+354)</option>
+                      <option value="IN">India (+91)</option>
+                      <option value="ID">Indonesia (+62)</option>
+                      <option value="IR">Iran (+98)</option>
+                      <option value="IQ">Iraq (+964)</option>
+                      <option value="IE">Ireland (+353)</option>
+                      <option value="IL">Israel (+972)</option>
+                      <option value="IT">Italy (+39)</option>
+                      <option value="JM">Jamaica (+1)</option>
+                      <option value="JP">Japan (+81)</option>
+                      <option value="JO">Jordan (+962)</option>
+                      <option value="KZ">Kazakhstan (+7)</option>
+                      <option value="KE">Kenya (+254)</option>
+                      <option value="KI">Kiribati (+686)</option>
+                      <option value="KP">North Korea (+850)</option>
+                      <option value="KR">South Korea (+82)</option>
+                      <option value="KW">Kuwait (+965)</option>
+                      <option value="KG">Kyrgyzstan (+996)</option>
+                      <option value="LA">Laos (+856)</option>
+                      <option value="LV">Latvia (+371)</option>
+                      <option value="LB">Lebanon (+961)</option>
+                      <option value="LS">Lesotho (+266)</option>
+                      <option value="LR">Liberia (+231)</option>
+                      <option value="LY">Libya (+218)</option>
+                      <option value="LI">Liechtenstein (+423)</option>
+                      <option value="LT">Lithuania (+370)</option>
+                      <option value="LU">Luxembourg (+352)</option>
+                      <option value="MG">Madagascar (+261)</option>
+                      <option value="MW">Malawi (+265)</option>
+                      <option value="MY">Malaysia (+60)</option>
+                      <option value="MV">Maldives (+960)</option>
+                      <option value="ML">Mali (+223)</option>
+                      <option value="MT">Malta (+356)</option>
+                      <option value="MH">Marshall Islands (+692)</option>
+                      <option value="MR">Mauritania (+222)</option>
+                      <option value="MU">Mauritius (+230)</option>
+                      <option value="MX">Mexico (+52)</option>
+                      <option value="FM">Micronesia (+691)</option>
+                      <option value="MD">Moldova (+373)</option>
+                      <option value="MC">Monaco (+377)</option>
+                      <option value="MN">Mongolia (+976)</option>
+                      <option value="ME">Montenegro (+382)</option>
+                      <option value="MA">Morocco (+212)</option>
+                      <option value="MZ">Mozambique (+258)</option>
+                      <option value="MM">Myanmar (+95)</option>
+                      <option value="NA">Namibia (+264)</option>
+                      <option value="NR">Nauru (+674)</option>
+                      <option value="NP">Nepal (+977)</option>
+                      <option value="NL">Netherlands (+31)</option>
+                      <option value="NZ">New Zealand (+64)</option>
+                      <option value="NI">Nicaragua (+505)</option>
+                      <option value="NE">Niger (+227)</option>
+                      <option value="NG">Nigeria (+234)</option>
+                      <option value="MK">North Macedonia (+389)</option>
+                      <option value="NO">Norway (+47)</option>
+                      <option value="OM">Oman (+968)</option>
+                      <option value="PK">Pakistan (+92)</option>
+                      <option value="PW">Palau (+680)</option>
+                      <option value="PS">Palestine (+970)</option>
+                      <option value="PA">Panama (+507)</option>
+                      <option value="PG">Papua New Guinea (+675)</option>
+                      <option value="PY">Paraguay (+595)</option>
+                      <option value="PE">Peru (+51)</option>
+                      <option value="PH">Philippines (+63)</option>
+                      <option value="PL">Poland (+48)</option>
+                      <option value="PT">Portugal (+351)</option>
+                      <option value="QA">Qatar (+974)</option>
+                      <option value="RO">Romania (+40)</option>
+                      <option value="RU">Russia (+7)</option>
+                      <option value="RW">Rwanda (+250)</option>
+                      <option value="KN">Saint Kitts and Nevis (+1)</option>
+                      <option value="LC">Saint Lucia (+1)</option>
+                      <option value="VC">
+                        Saint Vincent and the Grenadines (+1)
+                      </option>
+                      <option value="WS">Samoa (+685)</option>
+                      <option value="SM">San Marino (+378)</option>
+                      <option value="ST">São Tomé and Príncipe (+239)</option>
+                      <option value="SA">Saudi Arabia (+966)</option>
+                      <option value="SN">Senegal (+221)</option>
+                      <option value="RS">Serbia (+381)</option>
+                      <option value="SC">Seychelles (+248)</option>
+                      <option value="SL">Sierra Leone (+232)</option>
+                      <option value="SG">Singapore (+65)</option>
+                      <option value="SK">Slovakia (+421)</option>
+                      <option value="SI">Slovenia (+386)</option>
+                      <option value="SB">Solomon Islands (+677)</option>
+                      <option value="SO">Somalia (+252)</option>
+                      <option value="ZA">South Africa (+27)</option>
+                      <option value="SS">South Sudan (+211)</option>
+                      <option value="ES">Spain (+34)</option>
+                      <option value="LK">Sri Lanka (+94)</option>
+                      <option value="SD">Sudan (+249)</option>
+                      <option value="SR">Suriname (+597)</option>
+                      <option value="SE">Sweden (+46)</option>
+                      <option value="CH">Switzerland (+41)</option>
+                      <option value="SY">Syria (+963)</option>
+                      <option value="TW">Taiwan (+886)</option>
+                      <option value="TJ">Tajikistan (+992)</option>
+                      <option value="TZ">Tanzania (+255)</option>
+                      <option value="TH">Thailand (+66)</option>
+                      <option value="TL">Timor-Leste (+670)</option>
+                      <option value="TG">Togo (+228)</option>
+                      <option value="TO">Tonga (+676)</option>
+                      <option value="TT">Trinidad and Tobago (+1)</option>
+                      <option value="TN">Tunisia (+216)</option>
+                      <option value="TR">Türkiye (+90)</option>
+                      <option value="TM">Turkmenistan (+993)</option>
+                      <option value="TV">Tuvalu (+688)</option>
+                      <option value="UG">Uganda (+256)</option>
+                      <option value="UA">Ukraine (+380)</option>
+                      <option value="AE">United Arab Emirates (+971)</option>
+                      <option value="GB">United Kingdom (+44)</option>
+                      <option value="US">United States (+1)</option>
+                      <option value="UY">Uruguay (+598)</option>
+                      <option value="UZ">Uzbekistan (+998)</option>
+                      <option value="VU">Vanuatu (+678)</option>
+                      <option value="VA">Vatican City (+379)</option>
+                      <option value="VE">Venezuela (+58)</option>
+                      <option value="VN">Vietnam (+84)</option>
+                      <option value="YE">Yemen (+967)</option>
+                      <option value="ZM">Zambia (+260)</option>
+                      <option value="ZW">Zimbabwe (+263)</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label
+                    for="phone"
+                    class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide"
+                    >Phone (optional)</label
+                  >
+                  <div class="relative">
+                    <i
+                      class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"
+                    ></i
+                    ><input
+                      id="phone"
+                      type="tel"
+                      inputmode="numeric"
+                      autocomplete="tel"
+                      placeholder="Numbers only"
+                      class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"
+                    />
+                  </div>
+                </div>
+                <div x-data="{ show: false }">
+                  <label
+                    for="password"
+                    class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide"
+                    >Password</label
+                  >
+                  <div class="relative">
+                    <i
+                      class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"
+                    ></i
+                    ><input
+                      id="password"
+                      type="password"
+                      :type="show ? 'text' : 'password'"
+                      required
+                      autocomplete="new-password"
+                      placeholder="8+ characters, with a number"
+                      class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors pr-11"
+                    /><button
+                      type="button"
+                      aria-label="Show password"
+                      @click="show = !show"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-content-secondary hover:text-content-primary p-1 bg-transparent border-0 cursor-pointer"
+                    >
+                      <i
+                        :class="show ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"
+                        class="fa-solid fa-eye-slash text-sm"
+                      ></i>
+                    </button>
+                  </div>
+                </div>
+                <div x-data="{ show2: false }">
+                  <label
+                    for="confirm"
+                    class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide"
+                    >Confirm password</label
+                  >
+                  <div class="relative">
+                    <i
+                      class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"
+                    ></i
+                    ><input
+                      id="confirm"
+                      type="password"
+                      :type="show2 ? 'text' : 'password'"
+                      required
+                      autocomplete="new-password"
+                      placeholder="Re-enter password"
+                      class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors pr-11"
+                    /><button
+                      type="button"
+                      aria-label="Show password"
+                      @click="show2 = !show2"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-content-secondary hover:text-content-primary p-1 bg-transparent border-0 cursor-pointer"
+                    >
+                      <i
+                        :class="show2 ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"
+                        class="fa-solid fa-eye-slash text-sm"
+                      ></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label
+                  for="invite"
+                  class="block text-xs font-medium text-content-secondary mb-1.5 uppercase tracking-wide"
+                  >Invitation code (optional)</label
+                >
+                <div class="relative">
+                  <i
+                    class="fa-solid fa-ticket absolute left-4 top-1/2 -translate-y-1/2 text-content-secondary text-sm pointer-events-none"
+                  ></i
+                  ><input
+                    id="invite"
+                    type="text"
+                    placeholder="Invitation code"
+                    class="w-full bg-surface-overlay border border-surface-border rounded-xl pl-11 pr-4 py-3 text-sm text-content-primary placeholder:text-content-tertiary outline-none focus:border-primary transition-colors"
+                  />
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-primary hover:bg-primary-dark text-white font-display font-bold rounded-xl py-3.5 transition-colors flex items-center justify-center gap-2 cursor-pointer border-0 disabled:opacity-60 disabled:cursor-wait"
+              >
+                <i class="fa-solid fa-user-plus"></i><span>Create account</span>
+              </button>
+            </form>
+          </div>
 
-        <p class="text-center mt-6 text-sm text-content-secondary">
+          <p class="text-center mt-6 text-sm text-content-secondary">
             Already have an account?
-            <a href="login.html" class="text-content-primary hover:text-primary-light font-semibold no-underline transition-colors">Log in</a>
-        </p>
+            <a
+              href="login.html"
+              class="text-content-primary hover:text-primary-light font-semibold no-underline transition-colors"
+              >Log in</a
+            >
+          </p>
 
-        
-        <div class="flex justify-center gap-6 mt-6 pt-5 border-t border-surface-border">
-            <span class="flex items-center gap-2 text-xs text-content-secondary">
-                <i class="fa-solid fa-lock text-primary"></i> SSL Secured
+          <div
+            class="flex justify-center gap-6 mt-6 pt-5 border-t border-surface-border"
+          >
+            <span
+              class="flex items-center gap-2 text-xs text-content-secondary"
+            >
+              <i class="fa-solid fa-lock text-primary"></i> SSL Secured
             </span>
-            <span class="flex items-center gap-2 text-xs text-content-secondary">
-                <i class="fa-solid fa-shield-halved text-primary"></i> Hashed passwords
+            <span
+              class="flex items-center gap-2 text-xs text-content-secondary"
+            >
+              <i class="fa-solid fa-shield-halved text-primary"></i> Hashed
+              passwords
             </span>
-            <span class="flex items-center gap-2 text-xs text-content-secondary">
-                <i class="fa-solid fa-eye-slash text-primary"></i> Encrypted
+            <span
+              class="flex items-center gap-2 text-xs text-content-secondary"
+            >
+              <i class="fa-solid fa-eye-slash text-primary"></i> Encrypted
             </span>
+          </div>
         </div>
-    </div>
-</div>
+      </div>
+    </main>
 
-</main>
-
-<!-- Language Selector -->
-<div class="gtranslate_wrapper"></div>
-<script>
-    window.gtranslateSettings = {
+    <!-- Language Selector -->
+    <div class="gtranslate_wrapper"></div>
+    <script>
+      window.gtranslateSettings = {
         default_language: "en",
-        alt_flags:{"en":"usa"},
+        alt_flags: { en: "usa" },
         wrapper_selector: ".gtranslate_wrapper",
         flag_style: "3d",
-    };
-</script>
-<script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
+      };
+    </script>
+    <script
+      src="https://cdn.gtranslate.net/widgets/latest/float.js"
+      defer
+    ></script>
 
+    <script>
+      /* ── ANIMATED BACKGROUND ── */
+      const cvs = document.getElementById("bgCanvas"),
+        ctx = cvs.getContext("2d");
+      let W,
+        H,
+        tick = 0;
+      function resize() {
+        W = cvs.width = innerWidth;
+        H = cvs.height = innerHeight;
+      }
+      resize();
+      addEventListener("resize", resize);
+      const CANDLES = Array.from({ length: 20 }, mkC);
+      function mkC() {
+        const bull = Math.random() > 0.42,
+          bh = 12 + Math.random() * 28;
+        return {
+          x: Math.random() * innerWidth,
+          y: innerHeight + 60 + Math.random() * 200,
+          vy: -(0.14 + Math.random() * 0.28),
+          w: 6 + Math.random() * 8,
+          bull,
+          bh,
+          wT: bh + Math.random() * 10,
+          wB: Math.random() * 10,
+          a: 0.08 + Math.random() * 0.12,
+        };
+      }
+      class PL {
+        constructor() {
+          this.init();
+        }
+        init() {
+          this.pts = [];
+          this.x = -60;
+          this.y = 60 + Math.random() * (innerHeight - 120);
+          this.spd = 0.5 + Math.random() * 0.65;
+          this.drift = (Math.random() - 0.5) * 0.45;
+          this.col = Math.random() > 0.5 ? "0,212,154" : "30,122,255";
+          this.a = 0.06 + Math.random() * 0.1;
+          this.max = 90 + Math.floor(Math.random() * 70);
+        }
+        update() {
+          const l = this.pts.length
+            ? this.pts[this.pts.length - 1]
+            : { x: this.x, y: this.y };
+          const ny = Math.max(
+            20,
+            Math.min(H - 20, l.y + this.drift + (Math.random() - 0.5) * 3.5),
+          );
+          this.pts.push({ x: l.x + this.spd * 3, y: ny });
+          if (this.pts.length > this.max) this.pts.shift();
+          if (l.x > W + 80) this.init();
+        }
+        draw() {
+          if (this.pts.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo(this.pts[0].x, this.pts[0].y);
+          this.pts.forEach((p) => ctx.lineTo(p.x, p.y));
+          ctx.strokeStyle = `rgba(${this.col},${this.a})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+      const LINES = Array.from({ length: 7 }, () => new PL());
+      const SYM = ["₿", "Ξ", "◎", "✦", "$", "€"];
+      const FS = Array.from({ length: 14 }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        sym: SYM[Math.floor(Math.random() * SYM.length)],
+        size: 10 + Math.random() * 18,
+        vx: (Math.random() - 0.5) * 0.16,
+        vy: -(0.1 + Math.random() * 0.2),
+        a: 0.025 + Math.random() * 0.06,
+        rot: Math.random() * Math.PI * 2,
+        rs: (Math.random() - 0.5) * 0.006,
+        col: Math.random() > 0.5 ? "0,212,154" : "91,164,255",
+      }));
+      const PT = Array.from({ length: 50 }, () => ({
+        x: Math.random() * innerWidth,
+        y: Math.random() * innerHeight,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: 0.7 + Math.random() * 1.2,
+        a: 0.06 + Math.random() * 0.13,
+        col: Math.random() > 0.55 ? "0,212,154" : "30,122,255",
+      }));
+      function loop() {
+        tick++;
+        ctx.clearRect(0, 0, W, H);
+        const gs = 58,
+          off = (tick * 0.2) % gs;
+        ctx.strokeStyle = "rgba(74,108,247,0.02)";
+        ctx.lineWidth = 1;
+        for (let x = -gs + off; x < W + gs; x += gs) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, H);
+          ctx.stroke();
+        }
+        for (let y = -gs + off; y < H + gs; y += gs) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(W, y);
+          ctx.stroke();
+        }
+        PT.forEach((p) => {
+          p.x = (p.x + p.vx + W) % W;
+          p.y = (p.y + p.vy + H) % H;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.col},${p.a})`;
+          ctx.fill();
+        });
+        for (let i = 0; i < PT.length; i++)
+          for (let j = i + 1; j < PT.length; j++) {
+            const dx = PT[i].x - PT[j].x,
+              dy = PT[i].y - PT[j].y,
+              d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 95) {
+              ctx.beginPath();
+              ctx.moveTo(PT[i].x, PT[i].y);
+              ctx.lineTo(PT[j].x, PT[j].y);
+              ctx.strokeStyle = `rgba(74,108,247,${(1 - d / 95) * 0.048})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        LINES.forEach((l) => {
+          l.update();
+          l.draw();
+        });
+        FS.forEach((s) => {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.rot += s.rs;
+          if (s.y < -40) {
+            s.y = H + 40;
+            s.x = Math.random() * W;
+          }
+          if (s.x < -40) s.x = W + 40;
+          if (s.x > W + 40) s.x = -40;
+          ctx.save();
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.rot);
+          ctx.globalAlpha = s.a;
+          ctx.font = `600 ${s.size}px 'Sora',sans-serif`;
+          ctx.fillStyle = `rgb(${s.col})`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(s.sym, 0, 0);
+          ctx.globalAlpha = 1;
+          ctx.restore();
+        });
+        CANDLES.forEach((c, i) => {
+          c.y += c.vy;
+          if (c.y < -100) CANDLES[i] = mkC();
+          const col = c.bull
+            ? `rgba(0,212,154,${c.a})`
+            : `rgba(255,80,110,${c.a})`;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(c.x + c.w / 2, c.y - c.wT);
+          ctx.lineTo(c.x + c.w / 2, c.y + c.bh + c.wB);
+          ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.fillRect(c.x, c.y, c.w, c.bh);
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    </script>
 
-
-
-<script>
-/* ── ANIMATED BACKGROUND ── */
-const cvs=document.getElementById('bgCanvas'),ctx=cvs.getContext('2d');
-let W,H,tick=0;
-function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;}resize();addEventListener('resize',resize);
-const CANDLES=Array.from({length:20},mkC);
-function mkC(){const bull=Math.random()>.42,bh=12+Math.random()*28;return{x:Math.random()*innerWidth,y:innerHeight+60+Math.random()*200,vy:-(0.14+Math.random()*.28),w:6+Math.random()*8,bull,bh,wT:bh+Math.random()*10,wB:Math.random()*10,a:0.08+Math.random()*.12};}
-class PL{constructor(){this.init();}init(){this.pts=[];this.x=-60;this.y=60+Math.random()*(innerHeight-120);this.spd=0.5+Math.random()*.65;this.drift=(Math.random()-.5)*.45;this.col=Math.random()>.5?'0,212,154':'30,122,255';this.a=0.06+Math.random()*.1;this.max=90+Math.floor(Math.random()*70);}update(){const l=this.pts.length?this.pts[this.pts.length-1]:{x:this.x,y:this.y};const ny=Math.max(20,Math.min(H-20,l.y+this.drift+(Math.random()-.5)*3.5));this.pts.push({x:l.x+this.spd*3,y:ny});if(this.pts.length>this.max)this.pts.shift();if(l.x>W+80)this.init();}draw(){if(this.pts.length<2)return;ctx.beginPath();ctx.moveTo(this.pts[0].x,this.pts[0].y);this.pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.strokeStyle=`rgba(${this.col},${this.a})`;ctx.lineWidth=1.1;ctx.stroke();}}
-const LINES=Array.from({length:7},()=>new PL());
-const SYM=['₿','Ξ','◎','✦','$','€'];
-const FS=Array.from({length:14},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,sym:SYM[Math.floor(Math.random()*SYM.length)],size:10+Math.random()*18,vx:(Math.random()-.5)*.16,vy:-(0.1+Math.random()*.2),a:0.025+Math.random()*.06,rot:Math.random()*Math.PI*2,rs:(Math.random()-.5)*.006,col:Math.random()>.5?'0,212,154':'91,164,255'}));
-const PT=Array.from({length:50},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:0.7+Math.random()*1.2,a:0.06+Math.random()*.13,col:Math.random()>.55?'0,212,154':'30,122,255'}));
-function loop(){tick++;ctx.clearRect(0,0,W,H);const gs=58,off=(tick*.2)%gs;ctx.strokeStyle='rgba(74,108,247,0.02)';ctx.lineWidth=1;for(let x=-gs+off;x<W+gs;x+=gs){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=-gs+off;y<H+gs;y+=gs){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}PT.forEach(p=>{p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${p.col},${p.a})`;ctx.fill();});for(let i=0;i<PT.length;i++)for(let j=i+1;j<PT.length;j++){const dx=PT[i].x-PT[j].x,dy=PT[i].y-PT[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<95){ctx.beginPath();ctx.moveTo(PT[i].x,PT[i].y);ctx.lineTo(PT[j].x,PT[j].y);ctx.strokeStyle=`rgba(74,108,247,${(1-d/95)*.048})`;ctx.lineWidth=.5;ctx.stroke();}}LINES.forEach(l=>{l.update();l.draw();});FS.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.rot+=s.rs;if(s.y<-40){s.y=H+40;s.x=Math.random()*W;}if(s.x<-40)s.x=W+40;if(s.x>W+40)s.x=-40;ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.rot);ctx.globalAlpha=s.a;ctx.font=`600 ${s.size}px 'Sora',sans-serif`;ctx.fillStyle=`rgb(${s.col})`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s.sym,0,0);ctx.globalAlpha=1;ctx.restore();});CANDLES.forEach((c,i)=>{c.y+=c.vy;if(c.y<-100)CANDLES[i]=mkC();const col=c.bull?`rgba(0,212,154,${c.a})`:`rgba(255,80,110,${c.a})`;ctx.strokeStyle=col;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(c.x+c.w/2,c.y-c.wT);ctx.lineTo(c.x+c.w/2,c.y+c.bh+c.wB);ctx.stroke();ctx.fillStyle=col;ctx.fillRect(c.x,c.y,c.w,c.bh);});requestAnimationFrame(loop);}
-loop();
-</script>
-
-<script src="assets/botcheck.js" defer></script>
-<script src="assets/auth.js" defer></script>
-<script src="//code.jivosite.com/widget/qjVCSE8PoK" async></script>
-</body>
-
-
+    <script src="assets/botcheck.js" defer></script>
+    <script src="assets/auth.js" defer></script>
+    <script src="//code.jivosite.com/widget/vGJKQNFymz" async></script>
+  </body>
 </html>
-
