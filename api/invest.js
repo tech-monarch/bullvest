@@ -69,7 +69,7 @@ module.exports = route(["GET", "POST"], { auth: true }, async (req, res, userId)
       return { state: await readState(c, userId), trade: { side, sym, qty: q, px, total } };
     });
     const t = out.trade;
-    await notify(userId, "invest", `Investment ${t.side === "buy" ? "purchase" : "sale"} completed`, `Your simulated ${t.side} of ${t.sym} is complete.`, [["Asset", t.sym], ["Units", qty(t.qty)], ["Price", usd(t.px)], ["Total", usd(t.total)]]);
+    await notify(userId, "invest", `Investment ${t.side === "buy" ? "purchase" : "sale"} completed`, `Your trade ${t.side} of ${t.sym} is complete.`, [["Asset", t.sym], ["Units", qty(t.qty)], ["Price", usd(t.px)], ["Total", usd(t.total)]]);
     send(res, 201, out);
   } catch (e) {
     if (e.status) return fail(res, e.status, e.message);
