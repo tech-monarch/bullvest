@@ -1,6 +1,8 @@
-/* Account notification emails, sent through Resend (https://resend.com) over plain HTTPS.
-   Env: RESEND_API_KEY, MAIL_FROM, APP_URL, and optionally MAIL_SKIP (comma-separated event names).
+/* Account notification emails, sent over SMTP (Zoho Mail or any other provider).
+   Env: SMTP_HOST, SMTP_PORT (465 or 587), SMTP_USER, SMTP_PASS, APP_URL,
+   and optionally MAIL_FROM (defaults to SMTP_USER) and MAIL_SKIP (comma-separated event names).
    Sending never throws: a mail problem must not undo or fail something the user already did. */
+const nodemailer = require("nodemailer");
 const { query } = require("./db");
 
 const BRAND = "Bullvest Globals";
@@ -28,20 +30,36 @@ ${action || app ? `<p style="margin:24px 0 0"><a href="${esc(action ? action.url
   return { html, text };
 }
 
+const configured = () => !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+
+let transport;
+function mailer() {
+  if (!transport) {
+    const port = Number(process.env.SMTP_PORT) || 465;
+    transport = nodemailer.createTransport({
+      host: process.env.SMTP_HOST, port,
+      secure: port === 465, requireTLS: port === 587,
+      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      // keep a slow mail server from holding up the user's request
+      connectionTimeout: 6000, greetingTimeout: 6000, socketTimeout: 8000
+    });
+  }
+  return transport;
+}
+
 async function notify(userId, event, title, message, rows = [], action) {
   try {
     if (event !== "reset" && skipped(event)) return;
-    if (!process.env.RESEND_API_KEY || !process.env.MAIL_FROM) return console.warn(`mail: not configured, skipped "${event}"`);
+    if (!configured()) return console.warn(`mail: not configured, skipped "${event}"`);
     const u = (await query("SELECT email, name FROM users WHERE id = $1", [userId])).rows[0];
     if (!u) return;
     const when = new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC";
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [u.email], subject: `${title} | ${BRAND}`, ...render(u.name, title, message, [...rows, ["Time", when]], action) }),
-      signal: AbortSignal.timeout(4000)
+    await mailer().sendMail({
+      from: process.env.MAIL_FROM || `"${BRAND}" <${process.env.SMTP_USER}>`,
+      to: u.email,
+      subject: `${title} | ${BRAND}`,
+      ...render(u.name, title, message, [...rows, ["Time", when]], action)
     });
-    if (!r.ok) console.error(`mail: "${event}" failed with ${r.status}: ${await r.text()}`);
   } catch (e) {
     console.error(`mail: "${event}" failed: ${e.message}`);
   }
@@ -82,4 +100,4 @@ async function notifyAdminAction(route, input, result) {
   }
 }
 
-module.exports = { notify, notifyTransaction, notifyAdminAction, usd, qty };
+module.exports = { configured, notify, notifyTransaction, notifyAdminAction, usd, qty };

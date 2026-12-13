@@ -6,7 +6,7 @@ const jwt = require("jsonwebtoken");
 const { query } = require("../_lib/db");
 const { route, send, fail, body } = require("../_lib/http");
 const { challenge, checkBot } = require("../_lib/bot");
-const { notify } = require("../_lib/mail");
+const { notify, configured } = require("../_lib/mail");
 
 // Includes the current password hash, so a link stops working as soon as the password changes.
 const key = (hash) => {
@@ -25,7 +25,7 @@ module.exports = route(["GET", "POST"], {}, async (req, res) => {
     const email = String(b.email || "").trim().toLowerCase();
     if (!email || email.length > 254) return fail(res, 400, "Enter your email address.");
     const app = String(process.env.APP_URL || "").replace(/\/+$/, "");
-    if (!app || !process.env.RESEND_API_KEY || !process.env.MAIL_FROM) return fail(res, 503, "Password reset email is not set up yet. Please contact support.");
+    if (!app || !configured()) return fail(res, 503, "Password reset email is not set up yet. Please contact support.");
 
     const limit = "reset|" + email;
     const n = (await query("SELECT count(*)::int AS n FROM login_attempts WHERE key = $1 AND created_at > now() - interval '15 minutes'", [limit])).rows[0].n;

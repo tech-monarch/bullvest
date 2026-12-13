@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "description": "Bullvest Globals crypto platform",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "jsonwebtoken": "^9.0.2",
-    "pg": "^8.11.3"
+    "pg": "^8.11.3",
+    "nodemailer": "10.6.1"
   }
 }
